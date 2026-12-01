@@ -481,7 +481,7 @@ rules:
     title: CR-FP first power-up note
     applies_to: panel layout and the wiring sheet showing CR-FP (if no CR-FP exists, report NOT APPLICABLE: covered by KL-PWR-01)
     inputs: [drawing set]
-    evaluate: the boxed "pull the CR-FP fuse holder before first power-up" note appears next to CR-FP on both sheets
+    evaluate: the boxed "pull the TS-DC rail fuse holder before first power-up" note appears next to CR-FP on both sheets
     finding: list sheet
     severity: major
     evidence: n/a
@@ -501,6 +501,19 @@ rules:
     closure: added and reviewed
     stages: [logic_handoff]
     tier: quick
+    source: docs/org-standards/klutch/panel-hardware.md
+
+  - id: KL-PWR-07
+    title: Actuator transformer within size limits
+    applies_to: every 24 VAC actuator transformer in a DC-powered panel
+    inputs: [EDP DEVICE LIST transformer rows, actuator datasheets (sizing VA)]
+    evaluate: the transformer is Class 2, rated at least 40 VA and at most 100 VA, and its rating is at least the sum of the sizing VA of its loads plus margin
+    finding: list transformer, rating, summed load
+    severity: major
+    evidence: datasheet VA values
+    closure: resized or loads split
+    stages: [submittal]
+    tier: standard
     source: docs/org-standards/klutch/panel-hardware.md
 
   - id: KL-PWR-06

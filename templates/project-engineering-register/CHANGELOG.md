@@ -2,6 +2,14 @@
 
 Blank workbook template for the Project Engineering Register (PER). Copy it into authorized project storage before use; never enter project data in this repository copy.
 
+## v1.3 — 2026-11-30 (proposed, PR #7)
+
+Blank master with all non-structural content removed; structure, 17 sheets, 14,127 formulas and data validations unchanged from v1.2.
+
+- PUNCH LIST: default "Open" status and age-bucket helper values (1) removed from blank rows. The only remaining value is the B3 numbering seed.
+- REGISTRY GUIDE: reduced to a pointer. Usage guidance now lives in the worked example `templates/examples/PROJECT_PER_v1.2_EXAMPLE.xlsx` (same structure).
+- Older releases remain for history and keep their guide text (owner decision).
+
 ## v1.2 — 2026-10-23
 
 Owner-requested blank template promoted from a revised working workbook. **Project-specific data was removed prior to commit.** The **17-sheet distributed master** preserves all 17 operational worksheet formulas, dashboard/column changes, cell formatting conventions, and 29 data-validation rules from the sanitized submitted workbook: **14,127 formulas and 19,147 styled cells**. The REGISTRY GUIDE was rewritten generically. The hidden duplicate `RFI LEGACY` (1,571 formulas) and auxiliary `SB1 FORMULA TESTS` (81 formulas) / `SB2 CHECKS` (16 formulas) were removed following owner review. None of the 17 operational sheets depended on them. Their testing intent is documented in [v1.2 QA](tests/PER_v1.2_QA.md) with optional standalone checks. A first 20-sheet v1.2 draft was briefly committed before this same-day correction; the published v1.2 binary and SHA-256 manifest now reflect the 17-sheet file. The v1.1 workbook remains historical. Run `scripts/validate_blank_per.py` on any release. Template acceptance does not establish project engineering acceptance or live Excel recalculation.

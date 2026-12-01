@@ -29,4 +29,4 @@ page_status: draft
 
 ## Standard project register template
 
-Initialize a new project with [`PROJECT_PER_v1.2.xlsx`](../../../templates/project-engineering-register/PROJECT_PER_v1.2.xlsx); do not retype/rebuild the register schema or copy a prior project workbook. The published template is blank; the project copy's populated source, scope, issues and activity records remain provisional until reviewed.
+Initialize a new project with [`PROJECT_PER_v1.3.xlsx`](../../../templates/project-engineering-register/PROJECT_PER_v1.3.xlsx); do not retype/rebuild the register schema or copy a prior project workbook. The published template is blank; the project copy's populated source, scope, issues and activity records remain provisional until reviewed.

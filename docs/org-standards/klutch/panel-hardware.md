@@ -87,7 +87,7 @@ The pre-canned sheet carries **CR-FP**, **CR-INTLK** and **CR-DPR** (coil plus o
 - The transformer is XFMR1, a Class 2 control transformer in the panel's existing 24 VAC provision, sized as the **smallest standard size that does the job**:
   - sum the running (sizing) VA of every valve and damper actuator on it from the datasheets, plus the relay coils it feeds;
   - add margin *(Klutch margin to confirm, for example 25%)*;
-  - select the next standard size up.
+  - select the next standard size up, **minimum 40 VA, maximum 100 VA** (the Class 2 limit). If the load plus margin exceeds 100 VA, split the actuators across a second Class 2 transformer *(to confirm)*.
 - Everything in the damper proving circuit runs from this transformer: actuator power switched by the KMC relay output, with the CR-DPR contact in parallel; the CR-DPR coil, switched by the drive or bypass "started" relay output; and the CR-ES coil, switched by the damper end switch.
 - Only dry relay contacts cross between the damper circuit, the 24 VDC controls circuit and the drive or bypass inputs. Commons are not connected across those boundaries.
 
@@ -125,23 +125,21 @@ The 24 VAC and 24 VDC commons are bonded at one point (see Grounding and common 
 - **CR-FP closes only after KMC1 has confirmed, by polling the EIO network, that the CAN modules are booted.**
 - **Under discovery:** what happens if a CAN module drops off the EIO network or reboots while running, and whether CR-FP should open again. Current belief is that the short occurs only after a power-off. Revise this section as field findings come in.
 - This programming is part of the engineering-to-logic handoff for every panel with CR-FP, and is checked at programming review.
-- **First power-up:** before the panel is first powered, the KMC modules have no hardware configuration and no CR-FP logic, so nothing holds CR-FP open. CR-FP must be **disabled** before first power-up and re-enabled only after KMC1 is configured and its CR-FP logic is loaded and tested. **Method:** pull the fuse holder of CR-FP's own fused 24 VDC terminal and leave it out. Do not remove the CR-FP relay itself: it is a small terminal-style relay block that is easily lost and not usually stocked as a spare.
+- **First power-up:** before the panel is first powered, the KMC modules have no hardware configuration and no CR-FP logic, so nothing holds CR-FP open. CR-FP must be **disabled** before first power-up and re-enabled only after KMC1 is configured and its CR-FP logic is loaded and tested. **Method:** CR-FP has no fuse of its own. It and the field loops it switches are fed from the common **TS-DC terminal rail**, which has one fuse separate from the device fuses. Pull the **TS-DC rail fuse holder** and leave it out; this de-energizes everything on the TS-DC rail whatever CR-FP's state. Do not remove the CR-FP relay itself: it is a small terminal-style relay block that is easily lost and not usually stocked as a spare.
 - **Drawing note:** the drawings carry a **large boxed note next to CR-FP** (panel layout and the wiring sheet that shows CR-FP) stating this. Proposed wording:
 
-  > **CAUTION — DISABLE CR-FP BEFORE FIRST POWER-UP.** KMC controllers ship with no configuration or CR-FP logic. Before energizing the panel, pull the CR-FP fuse holder and leave it out. Do not remove the CR-FP relay. Reinstall the fuse holder only after KMC1 is configured and the CR-FP startup logic is loaded and verified. Powering 4–20 mA field loops before the CAN modules boot can damage the CAN module inputs.
+  > **CAUTION — DISABLE CR-FP BEFORE FIRST POWER-UP.** KMC controllers ship with no configuration or CR-FP logic. Before energizing the panel, pull the TS-DC rail fuse holder and leave it out. Do not remove the CR-FP relay. Reinstall the fuse holder only after KMC1 is configured and the CR-FP startup logic is loaded and verified. Powering 4–20 mA field loops before the CAN modules boot can damage the CAN module inputs.
 
 **Open items for the CR-FP sequence (under discovery):**
 
 - A CAN module restarting while CR-FP stays energized: is the short repeated, and can software detect the restart before damage?
 - Whether the EIO "running" status proves the CAN input circuitry is ready.
 - A retained command, a BACnet priority above relinquish default, or a physical output override holding CR-FP on.
-- Exactly which circuit the CR-FP fuse holder isolates (field power only, or also the coil).
 - Timing: measure, or obtain from KMC, how fast the condition develops against how fast KMC1 can open CR-FP.
 
 **Open item (under discovery):** behavior of the CAN module inputs with externally powered (4-wire, self-powered) 4–20 mA transmitters is not known. CR-FP protects the 2-wire loops Klutch sources; it does not remove power from an externally powered transmitter. Treat an externally powered 4–20 mA device on a CAN module as an unresolved risk and record it.
 
 ## Open questions
 
-- Damper transformer sizing margin.
-- Standard transformer sizes used in the pre-canned design.
+- Actuator transformer sizing margin (size limits settled: 40–100 VA, Class 2).
 - Fuse ratings on TB-24AC (1T, 2T).

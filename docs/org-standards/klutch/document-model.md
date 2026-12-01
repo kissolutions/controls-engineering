@@ -18,6 +18,7 @@ A Klutch controls drawing set is organized in **sheet number groups**. Each grou
 - **Allocate in steps of five.** Group boundaries fall on fives (1, 6, 11, 16, 21, ...), so a group grows or a new one starts at the next five-sheet boundary.
 - **Multi-system sets give each system its own block of ten**, starting on a multiple of ten plus one (21, 31, 41, ...). Each block repeats the engineering pattern for that system and leaves the rest of its ten as spares. For example: a system using 21–26 (three wiring sheets) leaves 27–30 spare; the next system starts at 31 even if it only needs 31–35.
 - A system that needs more than ten sheets takes the next whole block as well, and the following system starts at the next free block.
+- **Nothing is reserved after the last system block.** Sheets beyond it are open for whatever the project needs.
 - **One sheet per page.** Every page has exactly one sheet number and one sheet title. Content that needs more than one page takes consecutive sheet numbers, and the title says so: `SYSTEM WIRING (1 OF 2)`, `SYSTEM WIRING (2 OF 2)`.
 - Unused numbers are simply absent from the set. The table of contents lists only issued sheets.
 - Once a sheet number has been issued on a submittal, it is not reused for different content. *(To confirm.)*
@@ -83,7 +84,7 @@ Sheet titles are upper case and follow the same names on every set:
 - **Title block lives in paper space**, one per layout. Its fields are either:
   - static text in the block, the same on every sheet of the set (project, location, file name, engineer, job number, revision rows), or
   - attributes set on each sheet: sheet title and sheet number.
-- The title block is a block definition, so a set-wide change (a new revision row, a date) is one edit to the block. *(To confirm: revision rows are static text in the block, not per-sheet attributes.)*
+- The title block is a block definition, so a set-wide change is one edit to the block. **Revision rows are static MTEXT inside the title block CAD block**; for a new revision, the previous row is copied and pasted into place and edited, so every sheet shows the same revision history.
 
 ## Example A (sanitized): single AHU DDC upgrade
 
@@ -119,5 +120,4 @@ Sheets 13–20 are open.
 
 ## Open questions (owner to confirm)
 
-- Groups after the last system block: reserved for anything (details, schedules, as-built or commissioning records)?
 - Revision scheme: see [Revision numbering](revisions.md).

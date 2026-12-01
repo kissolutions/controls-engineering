@@ -23,6 +23,6 @@ Examples (built 2026-11-26 from a sanitized single air handler retrofit):
 
 Current state:
 
-- `project-engineering-register/PROJECT_PER_v1.2.xlsx` is blank apart from punch list formula scaffolding and the registry guide.
-- `project-engineering-register/PROJECT_PER_v1.0.xlsx` still carries a prior project's records (framework proposal P8). Proposed: remove it from the master folder and, if useful, rebuild its cross-reference value as a sanitized `examples/PROJECT_PER_v1.2_EXAMPLE.xlsx`.
+- `project-engineering-register/PROJECT_PER_v1.3.xlsx` is the blank master: no values except the punch list numbering seed; the registry guide points to the example.
+- Older PER releases (v1.0 to v1.2) are kept for history and may carry guide text or prior content; they are not initializers (owner decision 2026-11-30).
 - `equipment-device-points/Equipment_Device_Points_Template_v1.1.xlsx` is blank apart from its template guide; v1.0 is kept for history.
