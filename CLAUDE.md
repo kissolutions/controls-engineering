@@ -79,4 +79,4 @@ When an engineer asks for a training course, field-preparation brief, workshop o
 - Check technical claims against canonical Knowledgebase methods, domain playbooks and manufacturer documents for the exact models and revisions. Do not fabricate field facts, supported registers, gateway routes or hardware capacities.
 - Make a scenario-specific **derived** course variant, ideally portable/mobile-capable HTML when requested; version its profile, source snapshot, scope, assessment and generation record.
 - Keep project/client information and field evidence in approved private project storage. Only generic sanitized teaching examples belong in this public repository.
-- **Never modify the frozen v0.2 HTML baseline** to regenerate a variant. The v0.3 Modbus course prototype is separate and remains under development.
+- **Never modify the frozen v0.2 HTML baseline** to regenerate a variant. The v0.3 Modbus course demo is separate: a partial vertical slice, not a complete or accepted course (remaining work and syllabus coverage are in `training/courses/modbus-001/README.md`).

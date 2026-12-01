@@ -512,4 +512,4 @@ The KIS sources above remain **draft technical references** until separately app
 - [Training architecture](../../ARCHITECTURE.md)
 - [MODBUS-001 course implementation notes](README.md)
 - [Frozen v0.2 HTML interaction baseline](../../engine/baselines/v0.2/BASELINE.md)
-- [v0.3 course manifest (still under development)](https://github.com/kissolutions/controls-engineering/blob/work/modbus-001-vertical-slice/training/courses/modbus-001/course.json)
+- [v0.3 course manifest (partial vertical slice)](course.json)
