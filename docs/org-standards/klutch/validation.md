@@ -30,7 +30,7 @@ Checks:
 
 ## 2. Device and point completeness
 
-- Every device has a confirmed tag, model and location. Placeholders (`TBD`, `##`) are counted and listed as open items, never passed silently.
+- Every device has a confirmed tag, model and location. Placeholders (`TBD`, `##`) are counted and listed as open items, never passed silently. The open item names the row and the missing field; one item that only says data is outstanding does not cover them (KL-DEV-03).
 - Every device has its points, or a stated reason it has none (interface only, monitoring by others).
 - Every point has a terminal (or network object), signal type, range and units.
 - Sensor type matches the specification for the location type (for example a stainless wall plate in common areas). A controller input does not count as a sensor until the device is in the field device list.
