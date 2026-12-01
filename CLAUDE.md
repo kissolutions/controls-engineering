@@ -34,6 +34,18 @@ The initial lifecycle documents are **proposals for pilot review**, not automati
 - Independent review checks source completeness; programmatic validators check only stated input data conditions.
 - No client documents, sensitive project data, credentials or client markups in this repository; keep approved anonymized/synthetic precedents only.
 
+## Organization profile, client conventions and rule catalog
+
+At project intake, before step 1 of the first-pass workflow:
+
+1. **Declare the organization profile and version** for the project (for example `klutch 0.1`) and record it in the PER SOURCES. Read [Organization Standards Profiles](docs/org-standards/README.md) for the precedence order and override rules, then the declared profile (Klutch: [`docs/org-standards/klutch/README.md`](docs/org-standards/klutch/README.md)).
+2. **Activate client conventions** that apply (for example [UTMB](docs/org-standards/klutch/client-conventions/utmb.md)) and record them in the PER SOURCES. Register the owner's point naming standard as a source.
+3. **Run the profile's intake checklist** (Klutch: [`intake-checklist.md`](docs/org-standards/klutch/intake-checklist.md)).
+4. **Validate with the rule catalog**, not by re-reading prose: [framework rules](docs/engineering-data/rule-catalog/framework-rules.yaml) plus the profile's rules (Klutch: [`rules.yaml`](docs/org-standards/klutch/rules.yaml)). Run the rules for the current issue stage (DT-STAGE), report every rule as pass / fail / n/a / not performed, and group findings by root cause ([catalog README](docs/engineering-data/rule-catalog/README.md)).
+5. **Execution profile:** the package is built to run on a fast model; tasks marked for a deeper model are flagged to the PE before they start ([agent execution profile](docs/governance-and-doctrine/agent-execution-profile-proposal.md)).
+
+Identifier ownership: the PER owns systems, scopes, sources, issues and decisions; the EDP owns equipment, devices, points and their approved names ([identifier consistency validation](docs/engineering-data/identifier-consistency-validation.md)). Start new registers from the blank templates; see `templates/examples/` for a worked example of the cross-references.
+
 ## Relevant pages
 
 - [Lifecycle](docs/design-playbooks/controls-engineering-lifecycle.md)

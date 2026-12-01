@@ -18,6 +18,13 @@ It does **not** own program logic patterns or generation of controller code. Tho
 
 The parent [KIS Systems Engineering Framework v1.0](https://github.com/kissolutions/knowledgebase_wikijs/blob/main/governance-and-doctrine/systems-engineering-framework-v1.md) supplies the five-phase lifecycle, process/work-product/milestone distinction, evidence and requirements terminology, and snapshot/acceptance/baseline contracts.
 
+
+## Organization standards and rule catalog
+
+- [`docs/org-standards/`](docs/org-standards/README.md): organization standards profiles layered on this framework, with a precedence order (contract → client → organization → framework) and precedence override records. First profile: [Klutch Controls](docs/org-standards/klutch/README.md), with [client conventions](docs/org-standards/klutch/client-conventions/).
+- [`docs/engineering-data/rule-catalog/`](docs/engineering-data/rule-catalog/README.md): executable validation rules and decision tables; organization profiles add their own (`docs/org-standards/klutch/rules.yaml`).
+- [`templates/examples/`](templates/README.md): sanitized example PER and EDP showing the cross-references.
+
 ## Start here
 
 1. [Agent entry point](CLAUDE.md)
