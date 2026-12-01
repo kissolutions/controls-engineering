@@ -42,6 +42,19 @@ The bypass control board's +24 VDC capacity and relay contact ratings were not c
 - `_SAFETY`: from the DDC control system, normally an RIB MNLB-series safety relay with enough inputs for the system (usually high static, low static, freeze, door; more when found).
 - Both are wired **in series** into DI3 (bypass X2 terminal 7), the start interlock that also holds the unit off in bypass. The wire into the drive carries the signal name `_SAFETY`.
 
+### Fire stat and `_FIRE` (scope and tracking)
+
+A **fire stat** and **`_FIRE`** are two separate, related items. Do not carry a fire stat as a Klutch safety, even when it appears on an existing graphic, point list or controller program.
+
+| Item | What it is | Klutch scope |
+|---|---|---|
+| Fire stat | The device that provides fire information to the fire alarm system | Not Klutch's: we do not provide, install or test it. No Klutch controller has an I/O point from it, and it is not an input to the DDC safety relay |
+| `_FIRE` | The dry contact the fire alarm system gives us, configured for this equipment | The contact is by others; Klutch wires it into the start interlock (DI3) |
+
+- The fire alarm system, its design and its relays are by others.
+- **Tracking:** the PER carries a fire alarm work package, in an `interface_only` scope, that tracks the fire stat and `_FIRE` devices and signals and whether the fire alarm contractor has completed its work.
+- In the EDP, the fire stat and the `_FIRE` contact are `Interface only` devices. `_FIRE` is also carried as an interface signal into the drive, not as a controller point.
+
 ### Dampers and fans in HAND or maintenance
 
 **Expectation:** if dampers would prevent the fan from running in any HAND or maintenance mode, the drive must be able to run the fan safely without the controller, from the keypad or the bypass.
@@ -81,3 +94,5 @@ Result: if the controller fails, the fans can still be run in HAND from the keyp
 - Every VFD has `_FIRE` in series with the DDC safety relay into DI3 (start interlock), and `_VSD_SS` on DI1.
 - Every damper that can block a fan has CR-DPR and CR-ES (one CR-ES per end switch), and DI2 (start permissive, `_VSD_PERM`) is wired from CR-ES.
 - The safety relay has enough inputs for every safety on the system, plus any spares the project calls for.
+- No Klutch controller point or safety relay input comes from a fire stat.
+- A fire alarm work package tracks the `_FIRE` contact and, where there is one, the fire stat.
