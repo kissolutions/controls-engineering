@@ -2,7 +2,7 @@
   "schema_version": "kis-course/0.1",
   "id": "modbus-001",
   "title": "Modbus Communications Fundamentals & Network Engineering",
-  "course_version": "0.3.0-development",
+  "course_version": "0.3.0",
   "status": "in-development",
   "audience": "BAS and PLC engineers, commissioning and field technicians",
   "runtime": "KIS Training Engine v0.3 prototype",

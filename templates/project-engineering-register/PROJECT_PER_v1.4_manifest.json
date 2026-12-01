@@ -1,0 +1,18 @@
+{
+  "version": "v1.4",
+  "date": "2026-12-01",
+  "status": "proposed blank template; structure identical to v1.3",
+  "filename": "PROJECT_PER_v1.4.xlsx",
+  "sha256": "786ddfeac2035291943e7ba082bd5e9b8edf7c570b2a554e0e6631fa082c4d78",
+  "bytes": 224681,
+  "sheets": 17,
+  "formulas_preserved": 14127,
+  "changes_from_v1.3": [
+    "SOURCES Source Class adds 'Proposal'",
+    "Workbook title and REGISTRY GUIDE read v1.4 and point to the v1.4 example (v1.3 still showed v1.2)"
+  ],
+  "nonproject_exceptions": [
+    "PUNCH LIST B3 numbering seed (1)"
+  ],
+  "publisher_note": "Cell values and formulas unchanged from v1.3 apart from the listed guide text; recalculate on opening in Excel."
+}

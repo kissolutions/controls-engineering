@@ -18,6 +18,13 @@ It does **not** own program logic patterns or generation of controller code. Tho
 
 The parent [KIS Systems Engineering Framework v1.0](https://github.com/kissolutions/knowledgebase_wikijs/blob/main/governance-and-doctrine/systems-engineering-framework-v1.md) supplies the five-phase lifecycle, process/work-product/milestone distinction, evidence and requirements terminology, and snapshot/acceptance/baseline contracts.
 
+
+## Organization standards and rule catalog
+
+- [`docs/org-standards/`](docs/org-standards/README.md): organization standards profiles layered on this framework, with a precedence order (contract → client → organization → framework) and precedence override records. First profile: [Klutch Controls](docs/org-standards/klutch/README.md), with [client conventions](docs/org-standards/klutch/client-conventions/).
+- [`docs/engineering-data/rule-catalog/`](docs/engineering-data/rule-catalog/README.md): executable validation rules and decision tables; organization profiles add their own (`docs/org-standards/klutch/rules.yaml`).
+- [`templates/examples/`](templates/README.md): sanitized example PER and EDP showing the cross-references.
+
 ## Start here
 
 1. [Agent entry point](CLAUDE.md)
@@ -48,8 +55,8 @@ This scaffold is a **proposal**, intended to be piloted and refined using a part
 
 The following owner-accepted blank workbook structures are the official templates for new controls-engineering projects:
 
-- [Project Engineering Register (PER) v1.2](templates/project-engineering-register/PROJECT_PER_v1.2.xlsx) — project-level scopes, work package definitions and progress, requirements/evidence, RFIs, engineering issues, operational actions and management views. See the [PER template changelog](templates/project-engineering-register/CHANGELOG.md).
-- [Equipment / Device / Points v1.0](templates/equipment-device-points/Equipment_Device_Points_Template_v1.0.xlsx) — standalone physical equipment, device and point inventory deliverable, using stable IDs and cross-references to the PER.
+- [Project Engineering Register (PER) v1.4](templates/project-engineering-register/PROJECT_PER_v1.4.xlsx) — project-level scopes, work package definitions and progress, requirements/evidence, RFIs, engineering issues, operational actions and management views. See the [PER template changelog](templates/project-engineering-register/CHANGELOG.md).
+- [Equipment / Device / Points v1.2](templates/equipment-device-points/Equipment_Device_Points_Template_v1.2.xlsx) (earlier releases kept for history; see [changelog](templates/equipment-device-points/CHANGELOG.md)) — standalone physical equipment, device and point inventory deliverable, using stable IDs and cross-references to the PER.
 
 **Initialization:** Copy each blank template into approved project storage; never populate the repository template with client/project data. Designate the project copies and revisions in the project source/baseline register. Preserve the provided identity, validation and relationship fields. Engineering contents require project-specific source reconciliation and review; accepting the blank template does not accept any project engineering.
 

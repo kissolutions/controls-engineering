@@ -1,6 +1,6 @@
 # KIS Training — engine incubation and course demonstrations
 
-**Status:** v0.2 frozen; v0.3 Modbus 001 academic vertical slice under development.
+**Status:** v0.2 frozen. v0.3 Modbus 001 academic vertical slice finalized 2026-12-01; it is a partial course (see [coverage](courses/modbus-001/README.md#coverage-against-syllabus-020)).
 
 The training engine is a derived instructional layer. This `training/` directory is an incubation home in `kissolutions/controls-engineering`, **not** a permanent assertion that training for every KIS domain belongs to controls engineering.
 
@@ -8,11 +8,12 @@ The training engine is a derived instructional layer. This `training/` directory
 
 - **[v0.2 frozen reference](engine/baselines/v0.2/index.html)** — do not modify this accepted standalone prototype.
 - **[v0.2 baseline contract](engine/baselines/v0.2/BASELINE.md)** — accepted interactions and known gaps.
-- **[MODBUS-001 canonical syllabus](courses/modbus-001/SYLLABUS.md)** — learning outcomes and audience/scenario variant generation contract; the syllabus owns instructional scope.
 - **[v0.3 Modbus 001 standalone course demo](engine/prototypes/v0.3/modbus-001.html)** — built from independent lesson stubs, scenario JSON and reusable widget code; opens in a browser without a server.
 - **[Engine/course architecture](ARCHITECTURE.md)** — authority and package boundaries.
+- **[Course Assembly Contract](COURSE-ASSEMBLY-CONTRACT.md)** — rules for generating scenario- and audience-specific course variants from a versioned syllabus.
+- **[MODBUS-001 canonical syllabus](courses/modbus-001/SYLLABUS.md)** — learning outcomes, mandatory conceptual floor, blocks, labs and variant profiles; the syllabus owns instructional scope.
 - **[Modbus 001 course map](courses/modbus-001/course.json)** — stable IDs and documented source revisions.
-- **[Course authoring guide](courses/modbus-001/README.md)**.
+- **[Course implementation notes](courses/modbus-001/README.md)** — authoring files, build status and syllabus coverage.
 
 ## Course user experience
 

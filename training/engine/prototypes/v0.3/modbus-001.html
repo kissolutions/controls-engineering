@@ -45,7 +45,7 @@
   <h2>Modbus fundamentals</h2>
   <p class="lead">Modbus describes the request and response. RS-485 or Ethernet carries that message. A gateway bridges those two worlds, but it does not magically increase serial bandwidth.</p>
   <h3>Build the mental model</h3>
-  <p>In conventional <strong>Modbus RTU</strong>, one serial master initiates requests, and a addressed slave responds. The segment has no token passing or native discovery. Each individually addressed slave normally uses an address from <strong>1–247</strong>; address 0 is reserved for broadcast commands that do not elicit a response.</p>
+  <p>In conventional <strong>Modbus RTU</strong>, one serial master initiates requests, and an addressed slave responds. The segment has no token passing or native discovery. Each individually addressed slave normally uses an address from <strong>1–247</strong>; address 0 is reserved for broadcast commands that do not elicit a response.</p>
   <div class="callout"><strong>From BACnet MS/TP:</strong> both may use RS-485 wiring, but MS/TP uses a token for bus access among masters. Modbus RTU generally relies on a single coordinated master. Identical cable does not imply identical protocol behavior.</div>
   <h3>Explore the communication path</h3>
   <p>Change the architecture. The diagram retains the same conceptual devices while showing who communicates over TCP versus RTU.</p>
