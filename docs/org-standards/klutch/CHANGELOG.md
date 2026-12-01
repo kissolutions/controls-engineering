@@ -15,3 +15,4 @@
 - EDP scope for panel parts: engineered panel components in the EDP; consumables BOM only (DT-DEVICE, FW-ID-04 exemption, KL-SYNC-01 scope).
 - File naming: project key = Klutch job number + project name (SharePoint label); one PER and EDP per project; DWG working files at MAJOR only.
 - UTMB client conventions: fire stat separated from `_FIRE` (fire stat is the fire alarm system's device, with no Klutch point); fire alarm work package tracks both (2026-12-01).
+- Rule catalog correction: quoted values that stopped both rule files loading or silently cut text short (including KL-DEV-03); added a catalog validator and CI check (2026-12-01).

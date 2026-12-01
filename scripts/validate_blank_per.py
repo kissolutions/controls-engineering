@@ -29,9 +29,39 @@ def intentional_default(sheet, cell):
                 or (cell.coordinate == "B3" and cell.value == 1))
     return False
 
+def view_state(w):
+    """Findings for saved view state that can hide rows or columns from the next user."""
+    found = []
+    for s in w:
+        if s.sheet_state != "visible":
+            found.append(f"{s.title} is a hidden sheet")
+        rows = sorted(r for r, d in s.row_dimensions.items() if d.hidden)
+        if rows:
+            found.append(f"{s.title} has {len(rows)} hidden rows (first {rows[0]}, last {rows[-1]})")
+        cols = [k for k, d in s.column_dimensions.items() if d.hidden]
+        if cols:
+            found.append(f"{s.title} has hidden columns starting at {', '.join(cols)}")
+        if s.sheet_format.zeroHeight:
+            found.append(f"{s.title} hides unused rows by default")
+        if s.auto_filter.filterColumn and any(
+                c.filters or c.customFilters or c.top10 or c.dynamicFilter or c.colorFilter or c.iconFilter
+                for c in s.auto_filter.filterColumn):
+            found.append(f"{s.title} has saved filter criteria")
+        if s.sheet_properties.filterMode:
+            found.append(f"{s.title} is saved in filter mode")
+        pane = s.sheet_view.pane
+        top = pane.topLeftCell if pane is not None else s.sheet_view.topLeftCell
+        if top:
+            first = int(re.sub(r"[A-Z$]", "", top))
+            expected = int(pane.ySplit or 0) + 1 if pane is not None else 1
+            if first != expected:
+                found.append(f"{s.title} opens scrolled to row {first}; expected row {expected}")
+    return found
+
 def validate(path):
     issues = []
     w = load_workbook(path)
+    issues.extend(view_state(w))
     if w.sheetnames != SHEETS:
         issues.append("Incorrect sheet set/order; expected 17 operational worksheets")
     if w._external_links:
@@ -81,11 +111,20 @@ def validate(path):
         print(f"  ... and {len(issues)-30} additional findings")
     return int(bool(issues))
 
+def validate_view(path):
+    found = view_state(load_workbook(path))
+    print(("FAIL" if found else "PASS"), Path(path).name, "view state only")
+    for issue in found:
+        print("  -", issue)
+    return int(bool(found))
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--view-only":
+        sys.exit(validate_view(Path(sys.argv[2])))
     if len(sys.argv) == 2:
         source = Path(sys.argv[1])
     elif len(sys.argv) == 1:
-        source = Path(__file__).resolve().parent.parent / "templates/project-engineering-register/PROJECT_PER_v1.2.xlsx"
+        source = Path(__file__).resolve().parent.parent / "templates/project-engineering-register/PROJECT_PER_v1.3.xlsx"
     else:
-        sys.exit("Usage: validate_blank_per.py [PROJECT_PER_v1.2.xlsx]")
+        sys.exit("Usage: validate_blank_per.py [--view-only] [workbook.xlsx]")
     sys.exit(validate(source))

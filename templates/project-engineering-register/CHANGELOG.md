@@ -10,6 +10,11 @@ Blank master with all non-structural content removed; structure, 17 sheets, 14,1
 - REGISTRY GUIDE: reduced to a pointer. Usage guidance now lives in the worked example `templates/examples/PROJECT_PER_v1.2_EXAMPLE.xlsx` (same structure).
 - Older releases remain for history and keep their guide text (owner decision).
 
+**Correction, 2026-12-01 (same file name; checksum in the manifest updated)**
+- `ISSUES` was saved with a filter (status and two work package IDs) that hid 190 of the rows from 5 to 200, and opened scrolled to row 24, so new issues did not show. Filter criteria cleared, rows shown, view reset to row 5. The same correction applies to `templates/examples/PROJECT_PER_v1.2_EXAMPLE.xlsx`. Cells, formulas, styles and validations are unchanged.
+- Project copies made before this correction: clear the `ISSUES` filter (Data, Clear) and scroll to the top.
+- `scripts/validate_blank_per.py` now checks v1.3 by default and fails on hidden sheets, rows or columns, saved filter criteria, or a view scrolled away from the first data row. Earlier releases are unchanged history and may fail these checks.
+
 ## v1.2 — 2026-10-23
 
 Owner-requested blank template promoted from a revised working workbook. **Project-specific data was removed prior to commit.** The **17-sheet distributed master** preserves all 17 operational worksheet formulas, dashboard/column changes, cell formatting conventions, and 29 data-validation rules from the sanitized submitted workbook: **14,127 formulas and 19,147 styled cells**. The REGISTRY GUIDE was rewritten generically. The hidden duplicate `RFI LEGACY` (1,571 formulas) and auxiliary `SB1 FORMULA TESTS` (81 formulas) / `SB2 CHECKS` (16 formulas) were removed following owner review. None of the 17 operational sheets depended on them. Their testing intent is documented in [v1.2 QA](tests/PER_v1.2_QA.md) with optional standalone checks. A first 20-sheet v1.2 draft was briefly committed before this same-day correction; the published v1.2 binary and SHA-256 manifest now reflect the 17-sheet file. The v1.1 workbook remains historical. Run `scripts/validate_blank_per.py` on any release. Template acceptance does not establish project engineering acceptance or live Excel recalculation.
