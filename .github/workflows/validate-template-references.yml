@@ -1,0 +1,19 @@
+name: Validate template references
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  current-templates:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install reader
+        run: python -m pip install 'openpyxl==3.1.5'
+      - name: Check that current pages and templates name the latest versions
+        run: python scripts/check_template_references.py

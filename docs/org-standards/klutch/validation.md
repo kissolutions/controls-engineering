@@ -83,6 +83,7 @@ The EDP is the source of truth for every device tag, signal name and SCADA name;
 - BOM quantities equal the number of uses on the wiring sheets.
 - BOM part numbers match their descriptions and the datasheets.
 - Terminal assignments in the EDP match the wiring sheets.
+- Existing items being taken out are dispositioned `Replace` or `Demolish` and appear only on existing-condition or removal information.
 - Removed scope is removed from every current deliverable (register notes, BOM rows, wiring sheets, narrative) and keeps its history: the EDP row stays with a removed disposition and the change log entry.
 
 ## 6a. Device selection, ranges and output cards

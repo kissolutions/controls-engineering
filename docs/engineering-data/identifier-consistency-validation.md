@@ -27,6 +27,7 @@ Every name and tag for Equipment, Devices and Points is validated against **its 
 - Every other artifact **references** EDP identifiers. A name in an artifact that is not in the EDP, or differs from it after the naming mapping is applied, is a finding.
 - A naming change is made in the EDP first and logged; downstream artifacts are then updated and re-checked. An artifact is never corrected by editing it alone.
 - **Removed scope** leaves the current deliverables but keeps its history: the EDP row stays with a retired / removed disposition and the change that removed it.
+- **Existing items being taken out** are `Replace` (a new item takes its place; the row names the replacing row) or `Demolish` (removed, not replaced). They appear only where existing conditions or removal work are shown, and their rows are kept.
 
 ## Field applicability
 

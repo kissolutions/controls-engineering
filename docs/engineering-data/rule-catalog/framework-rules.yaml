@@ -8,7 +8,7 @@ decision_tables:
 
   DT-SCOPE:
     title: Scope / disposition status -> inclusion in current artifacts
-    input: EDP Disposition column (equipment, device, point; template v1.1; blank = Active) or PER scope status
+    input: EDP Disposition column (equipment, device, point; blank = Active) or PER scope status
     rows:
       - status: in_scope
         current_artifacts: include
@@ -19,6 +19,12 @@ decision_tables:
       - status: unresolved
         current_artifacts: include, marked provisional, with the open item ID
         history: n/a
+      - status: replace
+        current_artifacts: exclude, except where the artifact shows existing conditions or removal work
+        history: keep the register row; name the replacing row
+      - status: demolish
+        current_artifacts: exclude, except where the artifact shows existing conditions or removal work
+        history: keep the register row; no replacing row
       - status: removed / excluded
         current_artifacts: exclude from every current deliverable
         history: keep the register row with its disposition and the change log entry that removed it
@@ -92,7 +98,7 @@ rules:
     title: No orphan identifiers in artifacts
     applies_to: each artifact in the organization's artifact list (drawings, narrative, PER, programs, SCADA export)
     inputs: [artifact text or export, EDP, project naming mapping]
-    evaluate: every device tag and signal name found in the artifact maps to an active EDP row; items the organization profile classes as consumable / stock material are exempt
+    evaluate: every device tag and signal name found in the artifact maps to an active EDP row, or to a Replace or Demolish row where the artifact shows existing conditions or removal work; items the organization profile classes as consumable / stock material are exempt
     finding: list each unmatched name with artifact, sheet or location
     severity: major
     evidence: n/a
@@ -170,7 +176,7 @@ rules:
     title: Removed scope absent from current artifacts
     applies_to: every EDP or PER row whose status DT-SCOPE marks "exclude"
     inputs: [EDP, PER, every current artifact]
-    evaluate: the row's identifiers do not appear in any current artifact
+    evaluate: the row's identifiers do not appear in any current artifact, other than a use DT-SCOPE permits for its status
     finding: list identifier, artifact, location
     severity: major
     evidence: n/a
@@ -181,7 +187,7 @@ rules:
 
   - id: FW-SCOPE-02
     title: Removed scope keeps history
-    applies_to: every row whose status changed to removed, excluded or superseded
+    applies_to: every row whose status changed to replace, demolish, removed, excluded or superseded
     inputs: [EDP, PER, change logs]
     evaluate: the row still exists with its new status and a change log entry
     finding: list rows deleted instead of dispositioned

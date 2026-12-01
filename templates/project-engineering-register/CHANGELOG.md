@@ -2,6 +2,15 @@
 
 Blank workbook template for the Project Engineering Register (PER). Copy it into authorized project storage before use; never enter project data in this repository copy.
 
+## v1.4 — 2026-12-01 (proposed)
+
+Structure, 17 sheets, 14,127 formulas and data validations unchanged from v1.3 apart from one dropdown value.
+
+- `SOURCES` Source Class adds `Proposal`: lower-confidence evidence of what was offered (see the M1 playbook).
+- Workbook title and `REGISTRY GUIDE` now read v1.4 (v1.3 still showed v1.2 in both).
+- Worked example reissued as `templates/examples/PROJECT_PER_v1.4_EXAMPLE.xlsx`; its proposal source is classed `Proposal`.
+- `scripts/check_template_references.py` fails when a current page points at an earlier template.
+
 ## v1.3 — 2026-11-30 (proposed, PR #7)
 
 Blank master with all non-structural content removed; structure, 17 sheets, 14,127 formulas and data validations unchanged from v1.2.

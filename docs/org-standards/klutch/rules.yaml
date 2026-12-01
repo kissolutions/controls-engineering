@@ -336,7 +336,7 @@ rules:
   - id: KL-FAIL-01
     title: Fail behavior columns complete
     applies_to: every active device that has at least one command (output) point, including relays driven by a controller output
-    inputs: ["EDP DEVICE LIST columns Fail: Normal Stop Position .. Fail: HAND / Manual Operation (template v1.1)"]
+    inputs: ["EDP DEVICE LIST columns Fail: Normal Stop Position .. Fail: HAND / Manual Operation"]
     evaluate: the row has a filled value, or "n/a" with a reason, for each of the six conditions (normal stop position, loss of actuator power, loss of command signal, controller failure, expansion comms loss, HAND / manual operation). If the EDP has no columns for them, the rule FAILS for every device it applies to.
     finding: list device and empty columns
     severity: major
