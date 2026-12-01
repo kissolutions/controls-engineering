@@ -65,9 +65,11 @@ Controller tags are Klutch's internal labels for drawings and terminal reference
 
 ## Mapping to the framework registers
 
+**Tag vs signal name in the registers.** The `Source Document Tag` is always the hyphenated device tag shown in the P&ID device box and the instrument BOM table, never the underscored signal name from a P&ID signal bubble or a wire. A point inherits its device's tag: a valve's command and position feedback both carry `CV-HW`, with `_HW_VLV` and `_HW_VLV_POS` in `Signal Name`. Checked by KL-NAME-01 and KL-NAME-02 ([rules.yaml](rules.yaml)).
+
 | Klutch name | EDP field |
 |---|---|
-| Device tag | DEVICE LIST `Source Document Tag` (and IO LIST `Source Document Tag`) |
+| Device tag, as in the P&ID device box and instrument BOM table | DEVICE LIST `Source Document Tag`, and IO LIST `Source Document Tag` (each point carries its device's tag) |
 | Signal name (as on the drawing) | IO LIST `Signal Name` |
 | Full SCADA object name | IO LIST / DEVICE LIST `Operational / SCADA Name` |
 

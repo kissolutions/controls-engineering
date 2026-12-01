@@ -69,7 +69,7 @@ The EDP is the source of truth for every device tag, signal name and SCADA name;
 |---|---|
 | PER | Records, issues and RFIs that cite tags |
 | Network diagram and device tables (sheets 6–10) | Device tags, controller names, network addresses and instance IDs |
-| P&ID and instrument BOM | Device tags and signal names, paired as in the EDP |
+| P&ID and instrument BOM | Device tags (boxes and BOM table) equal the EDP `Source Document Tag` on device and point rows (KL-NAME-01); signal bubbles equal the EDP `Signal Name` and the wiring sheets (KL-NAME-02) |
 | Controls narrative | Signal names, setpoint names and device tags in the text and tables |
 | DDC panel layout and BOM | Panel, controller and component tags |
 | Wiring diagrams | Device tag on each device; signal name on each wire; terminal matches the EDP |

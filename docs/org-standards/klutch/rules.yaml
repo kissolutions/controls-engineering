@@ -572,6 +572,33 @@ rules:
     tier: standard
     source: docs/org-standards/klutch/validation.md
 
+  # --- Names ---
+  - id: KL-NAME-01
+    title: Source Document Tag is the P&ID device tag
+    applies_to: every EDP DEVICE LIST row and every EDP IO LIST row for a device shown on the P&ID
+    inputs: [P&ID device boxes, P&ID instrument BOM table, EDP DEVICE LIST and IO LIST column Source Document Tag]
+    evaluate: Source Document Tag equals the device tag in the P&ID device box and the instrument BOM table (hyphenated device tag, for example CV-HW, CS-SF1, MAT). A point row carries the tag of its device, so a valve command and its position feedback both carry CV-HW. The field never holds a signal name (no leading underscore, no P&ID signal bubble label) and never a description
+    finding: list row ID, value found, expected device tag, P&ID sheet; also list any device whose box tag and BOM table tag differ
+    severity: major
+    evidence: n/a
+    closure: field corrected in the EDP; a box/table mismatch is corrected on the drawing or raised as an open item
+    stages: [working, submittal, logic_handoff]
+    tier: quick
+    source: docs/org-standards/klutch/naming.md
+
+  - id: KL-NAME-02
+    title: Signal names agree across P&ID, wiring and EDP
+    applies_to: every EDP IO LIST point with a signal name
+    inputs: [P&ID signal bubbles, wiring sheets, EDP IO LIST columns Signal Name and Operational / SCADA Name, project naming mapping]
+    evaluate: the signal name on the P&ID bubble equals the signal name on the wire on the wiring sheet and the EDP Signal Name; the Operational / SCADA Name equals the project's common prefix plus that signal name
+    finding: list point ID, P&ID name, wiring name, EDP Signal Name, EDP SCADA Name
+    severity: major
+    evidence: n/a
+    closure: names aligned to the EDP (EDP changed first when the name itself changes), or a project naming mapping recorded that explains the difference
+    stages: [submittal, logic_handoff]
+    tier: quick
+    source: docs/org-standards/klutch/naming.md
+
   # --- Intake and safety provisions ---
   - id: KL-INT-01
     title: DOOR-SW disposition before issue
