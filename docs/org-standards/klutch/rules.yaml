@@ -204,7 +204,7 @@ rules:
   - id: KL-DEV-05
     title: Power source and conductor count recorded
     applies_to: every active field device Klutch wires
-    inputs: [EDP DEVICE LIST]
+    inputs: [EDP DEVICE LIST Power Source, Conductor Count]
     evaluate: the row records its power source and conductor count
     finding: list device ID
     severity: minor
@@ -336,7 +336,7 @@ rules:
   - id: KL-FAIL-01
     title: Fail behavior columns complete
     applies_to: every active device that has at least one command (output) point, including relays driven by a controller output
-    inputs: [EDP DEVICE LIST fail behavior columns]
+    inputs: [EDP DEVICE LIST columns Fail: Normal Stop Position .. Fail: HAND / Manual Operation (template v1.1)]
     evaluate: the row has a filled value, or "n/a" with a reason, for each of the six conditions (normal stop position, loss of actuator power, loss of command signal, controller failure, expansion comms loss, HAND / manual operation). If the EDP has no columns for them, the rule FAILS for every device it applies to.
     finding: list device and empty columns
     severity: major
@@ -349,7 +349,7 @@ rules:
   - id: KL-FAIL-02
     title: Fail determination evidenced
     applies_to: every device with a determination status
-    inputs: [EDP DEVICE LIST, PER ISSUES, PER RFI REGISTER, PER RECORDS]
+    inputs: [EDP DEVICE LIST Fail Determination Status, Fail Evidence; PER ISSUES, PER RFI REGISTER, PER RECORDS]
     evaluate: Finalized cites a closed Issue, closed RFI, approved PER record or a source document locator; Open cites an open item; Undetermined states a reason
     finding: list device and status
     severity: major
@@ -376,7 +376,7 @@ rules:
   - id: KL-ALLOC-01
     title: 4-20 mA inputs classified
     applies_to: every active 4-20 mA input
-    inputs: [EDP IO LIST]
+    inputs: [EDP IO LIST 4-20 mA Use Class]
     evaluate: the point is classified controlling or monitoring-only per DT-ALLOC definitions
     finding: list point ID
     severity: major

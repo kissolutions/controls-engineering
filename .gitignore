@@ -27,3 +27,7 @@ Thumbs.db
 *.rvt
 *.zip
 # Use approved synthetic fixtures under examples/ if a file exception is needed.
+# Exceptions: blank template masters and approved synthetic / sanitized example workbooks.
+!templates/project-engineering-register/PROJECT_PER_v*.xlsx
+!templates/equipment-device-points/Equipment_Device_Points_Template_v*.xlsx
+!templates/examples/*_EXAMPLE.xlsx

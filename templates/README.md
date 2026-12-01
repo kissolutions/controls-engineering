@@ -18,11 +18,11 @@ Rules:
 Examples (built 2026-11-26 from a sanitized single air handler retrofit):
 
 - `examples/PROJECT_PER_v1.2_EXAMPLE.xlsx`: 2 systems (one in scope, one interface-only), 2 scopes, 3 work packages, 5 sources, 4 records, 2 issues, 3 RFIs (one answered, one open, one notification), 6 links, 3 change log entries using MAJOR.MINOR.BUILD, 1 baseline. Every record, issue and RFI cites the scopes, systems and work packages it affects.
-- `examples/Equipment_Device_Points_Template_v1.0_EXAMPLE.xlsx`: 2 equipment items (the AHU and its DDC panel), 13 devices (including engineered panel components: enclosure, power supply, transformer, relays), 9 points. Shows source tags vs signal names vs SCADA names, fail state in the DEVICE notes, a reserved safety input, an interface-only device with no point, and points cross-referenced to PER scopes, work packages, records and RFIs.
+- `examples/Equipment_Device_Points_Template_v1.1_EXAMPLE.xlsx`: 2 equipment items (the AHU and its DDC panel), 13 devices (including engineered panel components: enclosure, power supply, transformer, relays), 9 points. Shows source tags vs signal names vs SCADA names, the v1.1 fail-behavior columns (including a valve whose normal-stop, power-loss and signal-loss positions differ), a reserved safety input, an interface-only device with no point, and points cross-referenced to PER scopes, work packages, records and RFIs.
 - All values are illustrative; names, owner and site are fictional.
 
 Current state:
 
 - `project-engineering-register/PROJECT_PER_v1.2.xlsx` is blank apart from punch list formula scaffolding and the registry guide.
 - `project-engineering-register/PROJECT_PER_v1.0.xlsx` still carries a prior project's records (framework proposal P8). Proposed: remove it from the master folder and, if useful, rebuild its cross-reference value as a sanitized `examples/PROJECT_PER_v1.2_EXAMPLE.xlsx`.
-- `equipment-device-points/Equipment_Device_Points_Template_v1.0.xlsx` is blank apart from its template guide. An example EDP would follow the same pattern.
+- `equipment-device-points/Equipment_Device_Points_Template_v1.1.xlsx` is blank apart from its template guide; v1.0 is kept for history.

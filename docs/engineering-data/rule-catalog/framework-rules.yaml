@@ -8,7 +8,7 @@ decision_tables:
 
   DT-SCOPE:
     title: Scope / disposition status -> inclusion in current artifacts
-    input: EDP row disposition (equipment, device, point) or PER scope status
+    input: EDP Disposition column (equipment, device, point; template v1.1; blank = Active) or PER scope status
     rows:
       - status: in_scope
         current_artifacts: include
