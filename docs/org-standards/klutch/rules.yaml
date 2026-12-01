@@ -179,7 +179,7 @@ rules:
     title: Device placeholders counted
     applies_to: every active EDP device and point
     inputs: [EDP]
-    evaluate: no tag, model or location field contains TBD, ## or a blank unless an open item ID is cited in the row
+    evaluate: 'no tag, model or location field contains TBD, ## or a blank unless an open item ID is cited in the row'
     finding: list row ID, field, value
     severity: minor
     evidence: open item ID
@@ -336,7 +336,7 @@ rules:
   - id: KL-FAIL-01
     title: Fail behavior columns complete
     applies_to: every active device that has at least one command (output) point, including relays driven by a controller output
-    inputs: [EDP DEVICE LIST columns Fail: Normal Stop Position .. Fail: HAND / Manual Operation (template v1.1)]
+    inputs: ["EDP DEVICE LIST columns Fail: Normal Stop Position .. Fail: HAND / Manual Operation (template v1.1)"]
     evaluate: the row has a filled value, or "n/a" with a reason, for each of the six conditions (normal stop position, loss of actuator power, loss of command signal, controller failure, expansion comms loss, HAND / manual operation). If the EDP has no columns for them, the rule FAILS for every device it applies to.
     finding: list device and empty columns
     severity: major
@@ -453,7 +453,7 @@ rules:
 
   - id: KL-PWR-02
     title: CR-FP coil on a KMC1 relay output
-    applies_to: every CR-FP (if none exists, report NOT APPLICABLE: covered by KL-PWR-01)
+    applies_to: 'every CR-FP (if none exists, report NOT APPLICABLE: covered by KL-PWR-01)'
     inputs: [EDP IO LIST, wiring sheets]
     evaluate: the coil is driven by a KMC1 relay output
     finding: CR-FP and its driving output
@@ -479,7 +479,7 @@ rules:
 
   - id: KL-PWR-04
     title: CR-FP first power-up note
-    applies_to: panel layout and the wiring sheet showing CR-FP (if no CR-FP exists, report NOT APPLICABLE: covered by KL-PWR-01)
+    applies_to: 'panel layout and the wiring sheet showing CR-FP (if no CR-FP exists, report NOT APPLICABLE: covered by KL-PWR-01)'
     inputs: [drawing set]
     evaluate: the boxed "pull the TS-DC rail fuse holder before first power-up" note appears next to CR-FP on both sheets
     finding: list sheet

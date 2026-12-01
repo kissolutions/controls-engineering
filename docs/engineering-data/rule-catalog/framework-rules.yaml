@@ -45,7 +45,7 @@ decision_tables:
       - class: reserved input (device not yet confirmed)
         source_tag: provisional
         scada_name: required
-    notes: A blank or placeholder (TBD, ##) in a required field is a finding (FW-ID-01). "n/a" must state the reason.
+    notes: 'A blank or placeholder (TBD, ##) in a required field is a finding (FW-ID-01). "n/a" must state the reason.'
 
 rules:
 
@@ -196,7 +196,7 @@ rules:
     title: Release manifest present
     applies_to: every issue to others (submittal, transmittal, logic handoff)
     inputs: [PER change log or SOURCES, transmittal record]
-    evaluate: the issue records the exact revision of each artifact it contains (for a submittal: PER, EDP and drawing transmittal revision; logic handoff revision only when a handoff is part of the issue)
+    evaluate: 'the issue records the exact revision of each artifact it contains (for a submittal: PER, EDP and drawing transmittal revision; logic handoff revision only when a handoff is part of the issue)'
     finding: list the missing revisions
     severity: blocker
     evidence: manifest entry

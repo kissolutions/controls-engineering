@@ -3,8 +3,11 @@
   "date": "2026-11-30",
   "status": "proposed blank template (PR #7); structure identical to v1.2",
   "filename": "PROJECT_PER_v1.3.xlsx",
-  "sha256": "d8b18d36c67ff324375baad048abe0fe799157dabdccf816724e32215d6220d8",
-  "bytes": 224756,
+  "sha256": "0576e8f5434e13a8767c75b8b6358c78c81712f31a3394b58aa7ae5b4d15f829",
+  "bytes": 224680,
+  "corrections": [
+    "2026-12-01: ISSUES saved filter cleared, hidden rows 5-200 shown, view reset to row 5; no cell, formula, style or validation change"
+  ],
   "sheets": 17,
   "formulas_preserved": 14127,
   "changes_from_v1.2": [

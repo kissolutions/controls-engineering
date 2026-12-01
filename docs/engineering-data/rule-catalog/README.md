@@ -15,6 +15,8 @@ One catalog of executable checks. Each rule has **one authoritative home** here;
 | [`framework-rules.yaml`](framework-rules.yaml) | Framework | Organization-neutral rules (identifiers, scope, release) and decision tables DT-SCOPE and DT-NAME |
 | [`../../org-standards/klutch/rules.yaml`](../../org-standards/klutch/rules.yaml) | Klutch profile | Klutch rules and decision tables DT-DEVICE, DT-ACTUATOR, DT-ALLOC, DT-STAGE |
 
+**Validate:** `python scripts/validate_rule_catalog.py` (requires PyYAML). It loads every rule file and checks the schema below, unique IDs, stage names and source pages. Quote any value that contains `: ` or ` #`: unquoted, the first stops the file loading and the second silently cuts the value off.
+
 ## Rule schema
 
 | Field | Meaning |
