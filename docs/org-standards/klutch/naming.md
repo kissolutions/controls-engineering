@@ -21,6 +21,7 @@ The device tag ties the controls drawings to the engineered and architectural dr
 
 - **Wiring diagrams:** the device is labelled with its **hyphenated device tag**. On the wire, near the I/O terminal, the **underscored signal name** is shown: the SCADA name with the prefix common to the whole system left off, to save space. The leading underscore marks where that prefix attaches. For example, the SCADA name `<SITE>_<BLDG>_<SYSTEM>_HW_VLV` is shown on the wire as `_HW_VLV`; the prefix is stated once in the register, not on every wire.
 - **P&ID:** each device shows its device tag and its signal name(s), without the system prefix.
+- **Equipment-context shorthand (P&ID):** a signal bubble drawn inside an equipment box may leave off the part of the signal name that names that equipment, because the box already says it. For example, inside the `VSD-4-1` box, `_VSD_SS` is shown as `_SS` and `_VSD_FAL` as `_FAL`. The full signal name is used on the wiring sheets and in the EDP. This is a standing Klutch mapping; it does not need a per-project naming mapping.
 - **Instrument BOM:** device tags.
 - **Prefix exception (any sheet):** when a device does not share the system's common prefix (for example it sits on a different floor from the rest of the system), put back the part of the prefix that differs, such as the floor or level, so the name is unambiguous.
 - **Network and object tables:** signal / object names.

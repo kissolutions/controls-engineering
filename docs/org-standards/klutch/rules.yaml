@@ -590,7 +590,7 @@ rules:
     title: Signal names agree across P&ID, wiring and EDP
     applies_to: every EDP IO LIST point with a signal name
     inputs: [P&ID signal bubbles, wiring sheets, EDP IO LIST columns Signal Name and Operational / SCADA Name, project naming mapping]
-    evaluate: the signal name on the P&ID bubble equals the signal name on the wire on the wiring sheet and the EDP Signal Name; the Operational / SCADA Name equals the project's common prefix plus that signal name
+    evaluate: the signal name on the P&ID bubble equals the signal name on the wire on the wiring sheet and the EDP Signal Name, after the equipment-context shorthand on the naming page is applied (a bubble inside an equipment box may omit the segment naming that equipment, e.g. _SS inside the VSD box = _VSD_SS); the Operational / SCADA Name equals the project's common prefix plus the full signal name
     finding: list point ID, P&ID name, wiring name, EDP Signal Name, EDP SCADA Name
     severity: major
     evidence: n/a
