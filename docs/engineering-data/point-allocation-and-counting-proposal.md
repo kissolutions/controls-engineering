@@ -6,7 +6,7 @@ page_status: draft
 
 # Point allocation and hardware sizing (P9) — candidate v0.1
 
-**Status:** Draft only; **Equipment_Device_Points_Template_v1.0.xlsx remains the official workbook** until a separately accepted workbook version is released. This document records a proposed relationship model for pilot testing.
+**Status:** Draft only; **Equipment_Device_Points_Template_v1.2.xlsx is the current workbook and does not include these fields**; they need a separately accepted workbook version. This document records a proposed relationship model for pilot testing.
 
 A Point's `Endpoint Device Internal ID` is **not** necessarily the controller, panel, I/O card or source device. Keep these distinct:
 

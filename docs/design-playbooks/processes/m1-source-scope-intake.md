@@ -12,6 +12,7 @@ page_status: draft
 **Method**
 
 1. Declare authoritative storage/registers for this project. Register each source (ID, filename, type, issue/revision/date, exact locator, origin and relevant authority). Separate contract source, vendor/product evidence, field observation, internal engineering decision and prior-work observation.
+   A proposal is registered with Source Class `Proposal`. It records what was offered and is lower-confidence evidence than contract documents: it does not by itself establish a contract obligation or a verified fact, and a record resting only on a proposal carries Confidence no higher than `medium` until corroborated. Register a contract or purchase order that accepts it as its own `Contract` source.
 2. Extract atomic scope statements: *what*, *where/system/equipment*, *responsible party*, *work action* (furnish, install, remove, reconnect, rewire, modify, program, integrate, monitor, test, document), *deliverable*, *source locator*, and known exclusions/conditions.
 3. Identify System of Interest, external and internal boundary/interface candidates. Use `in_scope`, `interface_only`, `adjacent_context`, `excluded` or `unresolved` independently of whether an object is physically shown on a drawing.
 4. Compare text, plans, schedules, contractual responsibility divisions, approved equipment submittals and existing project workbook rows. Product capability is different from contract responsibility. Conflicts get both source citations and an open item; no automatic universal precedence.
@@ -29,4 +30,4 @@ page_status: draft
 
 ## Standard project register template
 
-Initialize a new project with [`PROJECT_PER_v1.3.xlsx`](../../../templates/project-engineering-register/PROJECT_PER_v1.3.xlsx); do not retype/rebuild the register schema or copy a prior project workbook. The published template is blank; the project copy's populated source, scope, issues and activity records remain provisional until reviewed.
+Initialize a new project with [`PROJECT_PER_v1.4.xlsx`](../../../templates/project-engineering-register/PROJECT_PER_v1.4.xlsx); do not retype/rebuild the register schema or copy a prior project workbook. The published template is blank; the project copy's populated source, scope, issues and activity records remain provisional until reviewed.

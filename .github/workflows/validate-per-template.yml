@@ -28,4 +28,4 @@ jobs:
       - name: Check latest version for project data
         run: python scripts/validate_blank_per.py
       - name: Check the worked example opens with nothing hidden
-        run: python scripts/validate_blank_per.py --view-only templates/examples/PROJECT_PER_v1.2_EXAMPLE.xlsx
+        run: python scripts/validate_blank_per.py --view-only templates/examples/PROJECT_PER_v1.4_EXAMPLE.xlsx

@@ -2,6 +2,14 @@
 
 Blank workbook template. Copy it into authorized project storage before use; never enter project data in this repository copy.
 
+## v1.2 — 2026-12-01 (proposed)
+
+No column or formula changes from v1.1.
+
+- `Disposition` on EQUIPMENT, DEVICE LIST and IO LIST adds `Replace` (existing item removed and replaced) and `Demolish` (existing item removed only). Full list: Active, Reserved, Interface only, Replace, Demolish, Removed, Superseded.
+- TEMPLATE GUIDE defines each value; the worked example is reissued as v1.2.
+- v1.1 project copies that used `Superseded` for existing items being taken out should move those rows to `Replace` or `Demolish` at their next revision.
+
 ## v1.1 — 2026-11-30 (proposed, PR #7)
 
 Columns appended after the last existing column on each tab; no existing column moved, so v1.0 formulas, references and the 200 template formulas are unchanged.
