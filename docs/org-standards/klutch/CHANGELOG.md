@@ -17,3 +17,4 @@
 - UTMB client conventions: fire stat separated from `_FIRE` (fire stat is the fire alarm system's device, with no Klutch point); fire alarm work package tracks both (2026-12-01).
 - Rule catalog correction: quoted values that stopped both rule files loading or silently cut text short (including KL-DEV-03); added a catalog validator and CI check (2026-12-01).
 - EDP Disposition adds Replace and Demolish (EDP template v1.2); PER Source Class adds Proposal (PER template v1.4); template references brought to current versions (2026-12-01).
+- Rule catalog: new `intake` stage, first in DT-STAGE, with framework rules FW-INT-01 to 08 and KL-INT-03/04; KL-DEV-03 tightened so the cited open item must name the row and the missing field (2026-12-01).

@@ -24,6 +24,8 @@ page_status: draft
 
 **Completion:** every identified source and consequential scope obligation accounted for; independent scope coverage review performed; unresolved boundaries assigned accountable owner, priority and `resolve_by` gate; human acceptance of the *M1 review scope* recorded. Acceptance of M1 does not imply every individual proposed configuration is accepted.
 
+**Checks:** every handoff during this process runs the `intake` stage of the [rule catalog](../../engineering-data/rule-catalog/README.md) (DT-STAGE), including FW-INT-01 to FW-INT-08. Passing those rules does not establish completeness or acceptance.
+
 **Limits:** no live SharePoint/Drive link is a substitute for authorized file contents; no scope entry is auto-approved solely because it appears in a contractor's preliminary takeoff. Incomplete source access is a documented limitation, not permission to fill gaps.
 
 **Process evidence:** process revision; source/register input revisions; project/scope; output register/review package revisions; reviewer/findings/disposition; approved tailoring.

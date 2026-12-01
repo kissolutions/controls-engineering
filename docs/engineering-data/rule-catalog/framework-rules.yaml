@@ -64,7 +64,7 @@ rules:
     severity: major
     evidence: n/a
     closure: field filled, or the row reclassified with a stated reason
-    stages: [submittal, logic_handoff, closeout]
+    stages: [intake, submittal, logic_handoff, closeout]
     tier: quick
     source: docs/engineering-data/identifier-consistency-validation.md
 
@@ -77,7 +77,7 @@ rules:
     severity: blocker
     evidence: n/a
     closure: duplicate resolved with a new ID; reuse reverted
-    stages: [working, submittal, logic_handoff, closeout]
+    stages: [intake, working, submittal, logic_handoff, closeout]
     tier: quick
     source: docs/ontology/canonical-model/README.md
 
@@ -168,7 +168,7 @@ rules:
     severity: minor
     evidence: source IDs and locators
     closure: tags recorded and the open item linked
-    stages: [submittal]
+    stages: [intake, submittal]
     tier: deep
     source: docs/engineering-data/identifier-consistency-validation.md
 
@@ -194,7 +194,7 @@ rules:
     severity: major
     evidence: change log ID
     closure: row restored with its disposition
-    stages: [working, submittal]
+    stages: [intake, working, submittal]
     tier: quick
     source: docs/engineering-data/identifier-consistency-validation.md
 
@@ -220,7 +220,7 @@ rules:
     severity: blocker
     evidence: validation record
     closure: outcome recorded
-    stages: [submittal, logic_handoff, closeout]
+    stages: [intake, submittal, logic_handoff, closeout]
     tier: quick
     source: docs/governance-and-doctrine/agent-execution-profile-proposal.md
 
@@ -246,6 +246,111 @@ rules:
     severity: blocker
     evidence: n/a
     closure: override withdrawn
-    stages: [working, submittal]
+    stages: [intake, working, submittal]
+    tier: quick
+    source: docs/org-standards/README.md
+
+  # --- Intake ---
+  - id: FW-INT-01
+    title: Sources fully identified
+    applies_to: 'every PER SOURCES row'
+    inputs: [PER SOURCES]
+    evaluate: 'the row has a Source Class, an Issuer / Authority, an Exact Locator / URL, and a Revision or Issue Date, or its Notes say why one is unavailable'
+    finding: 'list source ID and missing fields'
+    severity: major
+    evidence: 'n/a'
+    closure: 'fields filled, or the reason recorded'
+    stages: [intake]
+    tier: quick
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-02
+    title: Scopes and records trace to a source
+    applies_to: 'every PER SCOPES row and RECORDS row that is not superseded or rejected'
+    inputs: [PER SCOPES, PER RECORDS, PER SOURCES]
+    evaluate: 'the row cites at least one source ID that exists in SOURCES'
+    finding: 'list rows without a registered source'
+    severity: major
+    evidence: 'source ID'
+    closure: 'source registered and cited'
+    stages: [intake]
+    tier: quick
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-03
+    title: Documents not held or not read are tracked
+    applies_to: 'every document the project relies on, or a registered source cites as governing, that is not in hand or has not been read'
+    inputs: [PER SOURCES, PER ISSUES]
+    evaluate: 'an open item names the document'
+    finding: 'list the document, where it is referenced, and whether it is missing or unread'
+    severity: major
+    evidence: 'open item ID'
+    closure: 'document read and registered, or an open item naming it'
+    stages: [intake]
+    tier: standard
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-04
+    title: Scope statements complete
+    applies_to: 'every PER SCOPES row'
+    inputs: [PER SCOPES, PER ISSUES]
+    evaluate: 'each of Disposition, Lead Discipline / Responsible Party and Work Actions is filled, or the row cites an open item for the one not established'
+    finding: 'list scope ID and unestablished fields'
+    severity: major
+    evidence: 'open item ID'
+    closure: 'field filled, or the open item cited'
+    stages: [intake]
+    tier: quick
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-05
+    title: Open items are owned
+    applies_to: 'every PER ISSUES row with status open'
+    inputs: [PER ISSUES]
+    evaluate: 'Owner, Priority and Resolve By are filled'
+    finding: 'list item ID and missing fields'
+    severity: major
+    evidence: 'n/a'
+    closure: 'fields filled'
+    stages: [intake]
+    tier: quick
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-06
+    title: Independent coverage review recorded or tracked
+    applies_to: 'the project intake'
+    inputs: [PER RECORDS, PER ISSUES]
+    evaluate: 'an independent review of scope coverage against the registered sources is recorded, or an open item tracks it as not performed'
+    finding: 'state that no review is recorded and no item tracks it'
+    severity: major
+    evidence: 'review record ID or open item ID'
+    closure: 'review recorded, or the item opened (M1 acceptance still needs the review)'
+    stages: [intake]
+    tier: quick
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-07
+    title: Proposal-only records are not high confidence
+    applies_to: 'every PER RECORDS row whose cited sources are all Source Class Proposal'
+    inputs: [PER RECORDS, PER SOURCES]
+    evaluate: 'Confidence is medium, low or unknown'
+    finding: 'list record IDs'
+    severity: major
+    evidence: 'corroborating source ID'
+    closure: 'confidence lowered, or a corroborating source cited'
+    stages: [intake, submittal]
+    tier: quick
+    source: docs/design-playbooks/processes/m1-source-scope-intake.md
+
+  - id: FW-INT-08
+    title: Organization profile and client conventions declared
+    applies_to: 'every project'
+    inputs: [PER SOURCES]
+    evaluate: 'SOURCES records the organization profile with its version and each active client convention'
+    finding: 'list what is not recorded'
+    severity: blocker
+    evidence: 'source ID'
+    closure: 'declaration recorded'
+    stages: [intake]
     tier: quick
     source: docs/org-standards/README.md

@@ -11,8 +11,11 @@ decision_tables:
   DT-STAGE:
     title: Issue stage -> rules that must run (release gate)
     rows:
+      - stage: intake
+        meaning: first stage of a project; every handoff from project setup until the PE accepts the M1 source and scope review
+        run: rules with stages including "intake"
       - stage: working
-        meaning: any agent / owner handoff (BUILD uprev)
+        meaning: any agent / owner handoff (BUILD uprev) after intake
         run: rules with stages including "working"
       - stage: submittal
         meaning: drawing transmittal to the client (drawing revision)
@@ -23,7 +26,7 @@ decision_tables:
       - stage: closeout
         meaning: as-built and closeout records
         run: rules with stages including "closeout"
-    notes: Speed tiers never reduce the rules run at submittal, logic_handoff or closeout (FW-REL-02).
+    notes: Speed tiers never reduce the rules run at intake, submittal, logic_handoff or closeout (FW-REL-02).
 
   DT-DEVICE:
     title: Device class -> required points and drawing representation
@@ -158,7 +161,7 @@ rules:
     severity: major
     evidence: n/a
     closure: point added, or reason recorded
-    stages: [working, submittal]
+    stages: [intake, working, submittal]
     tier: quick
     source: docs/org-standards/klutch/validation.md
 
@@ -176,15 +179,15 @@ rules:
     source: docs/org-standards/klutch/validation.md
 
   - id: KL-DEV-03
-    title: Device placeholders counted
-    applies_to: every active EDP device and point
-    inputs: [EDP]
-    evaluate: 'no tag, model or location field contains TBD, ## or a blank unless an open item ID is cited in the row'
-    finding: list row ID, field, value
+    title: Device placeholders tracked field by field
+    applies_to: every active EDP equipment, device and point row
+    inputs: [EDP EQUIPMENT and DEVICE LIST columns Source Document Tag / Part Number / Location, EDP IO LIST column Source Document Tag, PER ISSUES, PER RFI REGISTER]
+    evaluate: 'each of those fields that is blank or contains TBD or ## is covered by an open item the row cites (ISSUES status open, or RFI status Open or Submitted) that names both the row ID (ISSUES Affected IDs listing it individually, or the RFI text) and the field by its column name'
+    finding: list row ID, field, value and cited items; report how many placeholders each open item covers
     severity: minor
-    evidence: open item ID
-    closure: value filled or open item cited
-    stages: [working, submittal]
+    evidence: ID of the open item naming the row and the field
+    closure: value filled, or an open item naming the row and the field
+    stages: [intake, working, submittal]
     tier: quick
     source: docs/org-standards/klutch/validation.md
 
@@ -649,6 +652,32 @@ rules:
     tier: quick
     source: docs/org-standards/klutch/narrative-format.md
 
+  - id: KL-INT-03
+    title: Owner point naming standard registered
+    applies_to: 'every project'
+    inputs: [PER SOURCES, PER ISSUES]
+    evaluate: 'the owner''s point naming standard is registered as a source, or an open item tracks obtaining it'
+    finding: 'state that neither exists'
+    severity: major
+    evidence: 'source ID or open item ID'
+    closure: 'standard registered, or the item opened'
+    stages: [intake]
+    tier: quick
+    source: docs/org-standards/klutch/intake-checklist.md
+
+  - id: KL-INT-04
+    title: DOOR-SW provision made at intake
+    applies_to: 'every AHU'
+    inputs: [EDP DEVICE LIST, EDP IO LIST, PER SOURCES]
+    evaluate: 'the EDP carries a DOOR-SW provision (reserved or confirmed), or a source confirming there is no door switch is cited'
+    finding: 'list AHUs with neither'
+    severity: major
+    evidence: 'row ID or source ID'
+    closure: 'provision reserved, or the answering source cited'
+    stages: [intake]
+    tier: quick
+    source: docs/org-standards/klutch/intake-checklist.md
+
   # --- Issues and RFIs ---
   - id: KL-RFI-01
     title: RFI has source Issue and PE approval
@@ -659,7 +688,7 @@ rules:
     severity: minor
     evidence: Issue ID and approval note
     closure: cited
-    stages: [working]
+    stages: [intake, working]
     tier: standard
     source: docs/org-standards/klutch/issues-and-rfis.md
 
@@ -672,7 +701,7 @@ rules:
     severity: minor
     evidence: n/a
     closure: split, rewritten, or moved back to Issues
-    stages: [working]
+    stages: [intake, working]
     tier: deep
     source: docs/org-standards/klutch/issues-and-rfis.md
 
