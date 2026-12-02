@@ -17,12 +17,12 @@ Rules:
 
 Examples (built 2026-11-26 from a sanitized single air handler retrofit):
 
-- `examples/PROJECT_PER_v1.4_EXAMPLE.xlsx`: 2 systems (one in scope, one interface-only), 2 scopes, 3 work packages, 5 sources, 4 records, 2 issues, 3 RFIs (one answered, one open, one notification), 6 links, 3 change log entries using MAJOR.MINOR.BUILD, 1 baseline. Every record, issue and RFI cites the scopes, systems and work packages it affects.
+- `examples/PROJECT_PER_v1.5_EXAMPLE.xlsx`: 2 systems (one in scope, one interface-only), 2 scopes, 3 work packages, 5 sources, 4 records, 2 issues, 3 RFIs (one answered, one open, one notification), 6 links, 3 change log entries using MAJOR.MINOR.BUILD, 1 baseline. Every record, issue and RFI cites the scopes, systems and work packages it affects.
 - `examples/Equipment_Device_Points_Template_v1.2_EXAMPLE.xlsx`: 2 equipment items (the AHU and its DDC panel), 13 devices (including engineered panel components: enclosure, power supply, transformer, relays), 9 points. Shows source tags vs signal names vs SCADA names, the fail-behavior columns (including a valve whose normal-stop, power-loss and signal-loss positions differ), a reserved safety input, an interface-only device with no point, and points cross-referenced to PER scopes, work packages, records and RFIs.
 - All values are illustrative; names, owner and site are fictional.
 
 Current state:
 
-- `project-engineering-register/PROJECT_PER_v1.4.xlsx` is the blank master: no values except the punch list numbering seed; the registry guide points to the example.
+- `project-engineering-register/PROJECT_PER_v1.5.xlsx` is the blank master: no values except the punch list numbering seed; the registry guide points to the example.
 - Earlier PER releases are kept for history and may carry guide text or prior content; they are not initializers (owner decision 2026-11-30).
 - `equipment-device-points/Equipment_Device_Points_Template_v1.2.xlsx` is blank apart from its template guide; earlier releases are kept for history.

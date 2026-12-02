@@ -1,0 +1,21 @@
+{
+  "version": "v1.5",
+  "date": "2026-12-01",
+  "status": "proposed blank template; adds TAB and Cx progress columns to v1.4",
+  "filename": "PROJECT_PER_v1.5.xlsx",
+  "sha256": "015c62c3f18abc73e1e669fda89e63f50629f1502397539f8bc6ba1749107117",
+  "bytes": 237083,
+  "sheets": 17,
+  "formulas_preserved": 14127,
+  "formulas_total": 14503,
+  "changes_from_v1.4": [
+    "WP PROGRESS adds K 'TAB % Complete', L 'Cx % Complete' and flags U 'TAB Complete?', V 'Cx Complete?'",
+    "Internal Progress Gates (now column Y) tests eight columns (O:V) instead of six",
+    "DASHBOARD adds J 'TAB Completed', K 'Cx Completed'; SCOPE DASHBOARD adds N 'TAB %', O 'Cx %'",
+    "Workbook title and REGISTRY GUIDE read v1.5 and point to the v1.5 example"
+  ],
+  "nonproject_exceptions": [
+    "PUNCH LIST B3 numbering seed (1)"
+  ],
+  "publisher_note": "Columns inserted with LibreOffice so cross-sheet references shift; recalculated with 0 errors. Recalculate on opening in Excel. Template acceptance does not establish project acceptance."
+}
