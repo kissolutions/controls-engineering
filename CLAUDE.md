@@ -61,7 +61,7 @@ Treat all M1–M6 labels in these initial files as **provisional mappings**, pen
 
 Before opening a new project PER or engineering inventory, retrieve the versioned templates from this repository (rather than reconstructing the workbook structure):
 
-- `templates/project-engineering-register/PROJECT_PER_v1.4.xlsx` — canonical project-level register / PM-PE work management views (changes: `templates/project-engineering-register/CHANGELOG.md`).
+- `templates/project-engineering-register/PROJECT_PER_v1.5.xlsx` — canonical project-level register / PM-PE work management views (changes: `templates/project-engineering-register/CHANGELOG.md`).
 - `templates/equipment-device-points/Equipment_Device_Points_Template_v1.2.xlsx` — independent EQUIPMENT / DEVICE LIST / IO LIST deliverable (includes Disposition, power and conductors, six fail-behavior columns, and 4-20 mA use class; changes: `templates/equipment-device-points/CHANGELOG.md`).
 
 Instantiate copies in authorized project storage and identify those copies as authoritative for that project. Never write live project data back into the framework templates. Relate inventory rows to PER scopes, work packages, source records and engineering dispositions through stable IDs; unresolved relationships remain unverified, not invented. Project-specific progress, issues, and acceptance do not flow from the generic template.

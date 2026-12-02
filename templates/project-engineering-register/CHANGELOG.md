@@ -2,6 +2,18 @@
 
 Blank workbook template for the Project Engineering Register (PER). Copy it into authorized project storage before use; never enter project data in this repository copy.
 
+## v1.5 — 2026-12-01 (proposed)
+
+Adds TAB (test, adjust and balance) and Cx (commissioning) as separate progress columns. Sheets and existing data validations unchanged; formulas 14,127 preserved, 14,503 total.
+
+- `WP PROGRESS`: new `TAB % Complete` (K) and `Cx % Complete` (L) after PreComm, each a 0–1 percentage with the usual `--` (not used) and blank (not entered) conventions. New derived flags `TAB Complete?` (U) and `Cx Complete?` (V).
+- `Internal Progress Gates Complete?` (now Y) tests eight columns (O:V). TAB and Cx therefore gate commissioning and closeout, and `--` excludes them for a work package that has neither.
+- `DASHBOARD`: new `TAB Completed` (J) and `Cx Completed` (K). `SCOPE DASHBOARD`: new `TAB %` (N) and `Cx %` (O), equal-weight averages over work packages by Primary Scope.
+- TAB and Cx are columns, not work packages, so one project can tab and commission several systems or scopes individually. `Site Acceptance Test Complete?` stays Yes/No: commissioned and all punch lists closed.
+- Worked example reissued as `templates/examples/PROJECT_PER_v1.5_EXAMPLE.xlsx`. Workbook title and `REGISTRY GUIDE` read v1.5.
+- Upgrading a v1.4 project copy: inserted columns shift references, so copy values into a fresh v1.5 instead of inserting by hand, and keep `--` for work packages that do not use TAB or Cx. New cells start blank (not entered), not 0.
+- Origin: field pilot (proposal P25 in the Knowledgebase project log); no project data included.
+
 ## v1.4 — 2026-12-01 (proposed)
 
 Structure, 17 sheets, 14,127 formulas and data validations unchanged from v1.3 apart from one dropdown value.

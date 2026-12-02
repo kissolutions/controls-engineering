@@ -96,11 +96,11 @@ def validate(path):
     for name in w.defined_names.values():
         if any(tag in str(name.attr_text) for tag in REMOVED):
             issues.append(f"Defined name {name.name} references removed sheet")
-    if formulas != 14127:
-        issues.append(f"Unexpected formula count {formulas}; the blank master has 14127")
+    if formulas != 14503:
+        issues.append(f"Unexpected formula count {formulas}; the blank master has 14503")
     if sum(len(s.data_validations.dataValidation) for s in w) != 29:
         issues.append("Unexpected number of data validation rules")
-    if w["DASHBOARD"]["U2"].value != "Engineering Scope / Scope of Work":
+    if w["DASHBOARD"]["W2"].value != "Engineering Scope / Scope of Work":
         issues.append("Dashboard header mismatch")
     if w.properties.creator not in (None, "KIS Solutions") or w.properties.lastModifiedBy not in (None, "KIS Solutions"):
         issues.append("Personal editor/creator property remains")
@@ -124,7 +124,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         source = Path(sys.argv[1])
     elif len(sys.argv) == 1:
-        source = Path(__file__).resolve().parent.parent / "templates/project-engineering-register/PROJECT_PER_v1.4.xlsx"
+        source = Path(__file__).resolve().parent.parent / "templates/project-engineering-register/PROJECT_PER_v1.5.xlsx"
     else:
         sys.exit("Usage: validate_blank_per.py [--view-only] [workbook.xlsx]")
     sys.exit(validate(source))
