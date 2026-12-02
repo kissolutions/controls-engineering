@@ -18,3 +18,5 @@
 - Rule catalog correction: quoted values that stopped both rule files loading or silently cut text short (including KL-DEV-03); added a catalog validator and CI check (2026-12-01).
 - EDP Disposition adds Replace and Demolish (EDP template v1.2); PER Source Class adds Proposal (PER template v1.4); template references brought to current versions (2026-12-01).
 - Rule catalog: new `intake` stage, first in DT-STAGE, with framework rules FW-INT-01 to 08 and KL-INT-03/04; KL-DEV-03 tightened so the cited open item must name the row and the missing field (2026-12-01).
+- Names: KL-NAME-01 (EDP Source Document Tag on device and point rows is the P&ID device box / BOM table tag, never a signal name) and KL-NAME-02 (signal names agree across P&ID, wiring and EDP; SCADA name = prefix + signal name); naming and validation pages point to them (2026-12-01).
+- Naming: equipment-context shorthand on the P&ID (a bubble inside an equipment box may omit the equipment segment, e.g. `_SS` in the VSD box for `_VSD_SS`); KL-NAME-02 applies it (2026-12-01).

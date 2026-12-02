@@ -21,6 +21,7 @@ The device tag ties the controls drawings to the engineered and architectural dr
 
 - **Wiring diagrams:** the device is labelled with its **hyphenated device tag**. On the wire, near the I/O terminal, the **underscored signal name** is shown: the SCADA name with the prefix common to the whole system left off, to save space. The leading underscore marks where that prefix attaches. For example, the SCADA name `<SITE>_<BLDG>_<SYSTEM>_HW_VLV` is shown on the wire as `_HW_VLV`; the prefix is stated once in the register, not on every wire.
 - **P&ID:** each device shows its device tag and its signal name(s), without the system prefix.
+- **Equipment-context shorthand (P&ID):** a signal bubble drawn inside an equipment box may leave off the part of the signal name that names that equipment, because the box already says it. For example, inside the `VSD-4-1` box, `_VSD_SS` is shown as `_SS` and `_VSD_FAL` as `_FAL`. The full signal name is used on the wiring sheets and in the EDP. This is a standing Klutch mapping; it does not need a per-project naming mapping.
 - **Instrument BOM:** device tags.
 - **Prefix exception (any sheet):** when a device does not share the system's common prefix (for example it sits on a different floor from the rest of the system), put back the part of the prefix that differs, such as the floor or level, so the name is unambiguous.
 - **Network and object tables:** signal / object names.
@@ -65,9 +66,11 @@ Controller tags are Klutch's internal labels for drawings and terminal reference
 
 ## Mapping to the framework registers
 
+**Tag vs signal name in the registers.** The `Source Document Tag` is always the hyphenated device tag shown in the P&ID device box and the instrument BOM table, never the underscored signal name from a P&ID signal bubble or a wire. A point inherits its device's tag: a valve's command and position feedback both carry `CV-HW`, with `_HW_VLV` and `_HW_VLV_POS` in `Signal Name`. Checked by KL-NAME-01 and KL-NAME-02 ([rules.yaml](rules.yaml)).
+
 | Klutch name | EDP field |
 |---|---|
-| Device tag | DEVICE LIST `Source Document Tag` (and IO LIST `Source Document Tag`) |
+| Device tag, as in the P&ID device box and instrument BOM table | DEVICE LIST `Source Document Tag`, and IO LIST `Source Document Tag` (each point carries its device's tag) |
 | Signal name (as on the drawing) | IO LIST `Signal Name` |
 | Full SCADA object name | IO LIST / DEVICE LIST `Operational / SCADA Name` |
 
