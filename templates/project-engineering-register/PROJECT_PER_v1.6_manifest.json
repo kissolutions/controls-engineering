@@ -1,0 +1,36 @@
+{
+  "version": "1.6",
+  "filename": "PROJECT_PER_v1.6.xlsx",
+  "date": "2026-12-03",
+  "status": "draft template for pilot",
+  "sha256": "90eb5390d15d5431c949d17ed49d8b451464db63d8d2e92f720ce0f302183103",
+  "bytes": 231339,
+  "sheets": [
+    "CHARTER",
+    "DASHBOARD",
+    "SCOPE DASHBOARD",
+    "WP PROGRESS",
+    "BLOCKED ITEMS REPORT",
+    "SCOPES",
+    "WORK PACKAGES",
+    "SYSTEM MODEL",
+    "RFI REGISTER",
+    "ISSUES",
+    "PUNCH LIST",
+    "REGISTRY GUIDE",
+    "SOURCES",
+    "RECORDS",
+    "LINKS",
+    "CHANGE LOG",
+    "BASELINES",
+    "INTAKE QUEUE"
+  ],
+  "formula_count": 14503,
+  "validation_count": 29,
+  "native_excel_review": "pending",
+  "base_version": "1.5",
+  "changes": [
+    "Adds controls-specific CHARTER",
+    "Retains existing operational formulas and validations"
+  ]
+}
