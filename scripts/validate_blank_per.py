@@ -62,8 +62,14 @@ def validate(path):
     issues = []
     w = load_workbook(path)
     issues.extend(view_state(w))
-    if w.sheetnames != SHEETS:
-        issues.append("Incorrect sheet set/order; expected 17 operational worksheets")
+    expected_sheets = (["CHARTER"] if "v1.6" in Path(path).name else []) + SHEETS
+    if w.sheetnames != expected_sheets:
+        issues.append("Incorrect sheet set/order; expected current register worksheets and its versioned Charter")
+    if "CHARTER" in w:
+        for row in w["CHARTER"].iter_rows(min_col=2, max_col=2):
+            if any(c.value is not None for c in row):
+                issues.append("CHARTER contains a populated project input")
+                break
     if w._external_links:
         issues.append("External workbook link remains")
     try:
@@ -124,7 +130,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 2:
         source = Path(sys.argv[1])
     elif len(sys.argv) == 1:
-        source = Path(__file__).resolve().parent.parent / "templates/project-engineering-register/PROJECT_PER_v1.5.xlsx"
+        source = Path(__file__).resolve().parent.parent / "templates/project-engineering-register/PROJECT_PER_v1.6.xlsx"
     else:
         sys.exit("Usage: validate_blank_per.py [--view-only] [workbook.xlsx]")
     sys.exit(validate(source))

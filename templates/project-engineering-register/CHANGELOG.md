@@ -1,3 +1,7 @@
+# v1.6 — Project Charter
+
+2026-12-03. Adds a blank CHARTER sheet with controls-specific project context and interfaces. Retains the 17 existing operational sheets, their 14,503 formulas, 29 validation rules and existing progress functions. Updates the current worked example and version references. Engine recalculation and structural checks passed. Native Excel review remains a pilot check.
+
 # PROJECT_PER template changelog
 
 Blank workbook template for the Project Engineering Register (PER). Copy it into authorized project storage before use; never enter project data in this repository copy.
