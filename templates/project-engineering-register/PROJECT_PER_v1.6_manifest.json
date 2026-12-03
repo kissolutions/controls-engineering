@@ -27,10 +27,16 @@
   ],
   "formula_count": 14503,
   "validation_count": 29,
-  "native_excel_review": "pending",
+  "native_excel_review": "Excel for web smoke test passed; desktop Excel review pending",
   "base_version": "1.5",
   "changes": [
     "Adds controls-specific CHARTER",
     "Retains existing operational formulas and validations"
-  ]
+  ],
+  "excel_for_web_review": {
+    "date": "2026-12-03",
+    "status": "passed smoke test",
+    "report": "tests/PER_v1.6_EXCEL_WEB_QA.md"
+  },
+  "desktop_excel_review": "pending"
 }

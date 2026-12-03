@@ -9,3 +9,5 @@ The blank master contains **18 sheets**, comprising the Charter and the 17 opera
 **Validate:** `python scripts/validate_blank_per.py` (checks the current blank; requires `openpyxl`) and `python scripts/check_template_references.py`. See [changelog](CHANGELOG.md) and [manifest](PROJECT_PER_v1.6_manifest.json).
 
 The CHARTER sheet carries project identity, contacts, code basis and controls-specific scope prompts, including existing systems, power/network interfaces, organization standards and commissioning boundaries. Custom project rows can be added. Detailed scope and evidence records continue in SCOPES and RECORDS.
+
+[Microsoft Excel for web smoke review](tests/PER_v1.6_EXCEL_WEB_QA.md) passed on 2026-12-03. Desktop Excel review, print pagination and a real-project pilot remain pending.

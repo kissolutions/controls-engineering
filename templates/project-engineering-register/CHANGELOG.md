@@ -1,6 +1,6 @@
 # v1.6 — Project Charter
 
-2026-12-03. Adds a blank CHARTER sheet with controls-specific project context and interfaces. Retains the 17 existing operational sheets, their 14,503 formulas, 29 validation rules and existing progress functions. Updates the current worked example and version references. Engine recalculation and structural checks passed. Native Excel review remains a pilot check.
+2026-12-03. Adds a blank CHARTER sheet with controls-specific project context and interfaces. Retains the 17 existing operational sheets, their 14,503 formulas, 29 validation rules and existing progress functions. Updates the current worked example and version references. Engine recalculation and structural checks passed. Microsoft Excel for web smoke review passed on 2026-12-03; see [review evidence](tests/PER_v1.6_EXCEL_WEB_QA.md). Desktop Excel review remains pending.
 
 # PROJECT_PER template changelog
 
